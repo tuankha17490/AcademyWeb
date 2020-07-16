@@ -1,9 +1,7 @@
 import Model from '../Schema'
 import Roles from './Roles'
-import Followings from '../Articles/Followings'
-import Rate_Articles from '../Articles/Rate_Articles'
-import Comments from '../Articles/Comments'
-import Articles from '../Articles/Articles'
+import Class from '../Class/Class'
+import Post from '../Class/Post'
 export default class Users extends Model {
     static get tableName() {
         return 'Users'
@@ -23,45 +21,29 @@ export default class Users extends Model {
     static get jsonSchema() {
         return {
             type: 'object',
-            required: ['Username', 'Password'],
+            required: ['Email', 'Password'],
             properties: {
                 id: {
                     type: 'integer'
-                },
-                Username: {
-                    type: "string",
-                    minLength: 5,
-                    maxLength: 30
-                },
-                Password: {
-                    type: "string",
-                    minLength: 6
-                },
-                FullName: {
-                    type: "string",
-                    minLength: 1,
-                    maxLength: 255
                 },
                 Email: {
                     type: "string",
                     format: "email"
                 },
-                BirthDay: {
-                    type: 'string',
-                    format: "date"
+                Password: {
+                    type: "string",
+                    minLength: 6
                 },
-                Address: {
+                Name: {
                     type: "string",
                     minLength: 1,
                     maxLength: 255
                 },
+                Gender: {
+                    type: "boolean",
+                },
                 Avatar: {
                     type: "string"
-                },
-                PhoneNumber: {
-                    type: "string",
-                    minLength: 5,
-                    maxLength: 15
                 },
             },
         }
@@ -70,47 +52,32 @@ export default class Users extends Model {
 
         return {
             roles: {
-                relation: Model.BelongsToOneRelation,
+                relation: Model.HasOneRelation,
                 modelClass: Roles,
                 join: {
                     from: 'Users.Role_Id',
                     to: 'Roles.ID'
                 }
             },
-            rates_articles: {
-                relation: Model.HasManyRelation,
-                modelClass: Rate_Articles,
+            class: {
+                relation: Model.ManyToManyRelation,
+                modelClass: Class,
                 join: {
                     from: 'Users.ID',
-                    to: 'Rate_Articles.User_Id'
+                    through: {
+                        from: 'User_Class.User_Id',
+                        to: 'User_Class.Class_Id'
+                    },
+                    to: 'Class.ID'
                 }
             },
-            followings: {
+            post: {
                 relation: Model.HasManyRelation,
-                modelClass: Followings,
+                modelClass: Post,
                 join: {
                     from: 'Users.ID',
-                    to: 'Followings.User_Id'
+                    to: 'Post.User_Id'
                 }
-            },
-            comments: {
-                relation: Model.HasManyRelation,
-                modelClass: Comments,
-                join: {
-                    from: 'Users.ID',
-                    to: 'Comments.User_Id'
-                }
-            },
-            articles: {
-                relation: Model.HasManyRelation,
-                modelClass: Articles,
-                join: {
-                    from: 'Users.ID',
-                    to: 'Articles.User_Id'
-                }
-            },
-            bookings: {
-
             }
         }
     }
