@@ -3,7 +3,8 @@
         "type": "object",
         "properties": {
             "ID": {
-                "type": "integer"
+                "type": "integer",
+                "readOnly": true
             },
             "Email": {
                 "type": "string",
@@ -11,7 +12,8 @@
             },
             "Password": {
                 "type": "string",
-                "minLength": 6
+                "minLength": 6,
+                "writeOnly": true
             },
             "Name": {
                 "type": "string",
@@ -23,6 +25,20 @@
             },
             "Avatar": {
                 "type": "string"
+            },
+            "Subject": {
+                "type": "object",
+                "properties": {
+                    "ID": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "Name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                    }
+                }
             },
             "Role": {
                 "type":"string"

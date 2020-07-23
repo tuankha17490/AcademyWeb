@@ -1,0 +1,42 @@
+{
+    "Class": {
+        "type": "object",
+        "properties": {
+            "ID": {
+                "type": "integer",
+                "readOnly": true
+            },
+            "Name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+            },
+            "Detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+            },
+            "Subject": {
+                "type": "object",
+                "properties": {
+                    "ID": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "Name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                    }
+                }
+            },
+           
+            "StudentAmount": {
+                "type": "integer"
+            }
+        },
+        "xml": {
+            "name": "Class"
+        }
+    }
+}
